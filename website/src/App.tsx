@@ -1,7 +1,7 @@
+import { Brand, Footer, resources, source } from "./Resources";
 import chapters from "./demo.json";
 import { useState, useEffect, useRef } from "react";
 import {
-  ReceiptText,
   Download,
   Play,
   Menu,
@@ -9,7 +9,7 @@ import {
   WifiOff,
   Printer,
   QrCode,
-  CodeXml,
+  BarChart3,
   Check,
   ArrowRight,
   Monitor,
@@ -34,14 +34,17 @@ const aliases: Record<string, string> = {
   specs: "downloads",
   simulator: "printer",
   top: "home",
+  license: "licence",
+  "privacy-policy": "privacy",
+  "terms-of-use": "terms",
   try: "home",
 };
-const source = "https://github.com/Tusharjain-19/Billing-Pos";
+
 const benefits = [
   [WifiOff, "Works offline", "Bill without internet"],
   [QrCode, "UPI payments", "QR codes for each bill"],
   [Printer, "Thermal printing", "58 mm and 80 mm rolls"],
-  [CodeXml, "Open source", "Free to use and modify"],
+  [BarChart3, "Sales reports", "Review daily totals"],
 ] as const;
 const screens = [
   [
@@ -77,8 +80,8 @@ const screens = [
 ];
 const questions = [
   [
-    "How much does Billing Pro cost?",
-    "The software is free and open source. There is no subscription. You supply your own device, printer and paper.",
+    "Which licence covers Billing Pro?",
+    "Billing Pro uses a proprietary commercial licence. See Software licence in the footer for permitted business use and restrictions.",
   ],
   [
     "Can I use it without internet?",
@@ -101,14 +104,6 @@ const questions = [
     "Records stay on the device. Save regular backups to a separate drive and check your backup before reinstalling or clearing app data.",
   ],
 ];
-function Brand() {
-  return (
-    <a className="brand" href="#home">
-      <ReceiptText />
-      Billing Pro <small>POS</small>
-    </a>
-  );
-}
 function Home() {
   return (
     <>
@@ -117,7 +112,7 @@ function Home() {
           <div>
             <span className="badge">
               <i />
-              Free & open source
+              Windows & Android
             </span>
             <h1>
               Fast billing.
@@ -431,6 +426,7 @@ function Downloads() {
 }
 
 const pages: Record<string, [string, React.ReactNode]> = {
+  ...resources,
   features: ["Explore the software", <Features />],
   demo: [
     "See Billing Pro in action",
@@ -562,16 +558,7 @@ export function App() {
           </section>
         )}
       </main>
-      <footer>
-        <div className="wrap">
-          <Brand />
-          {links}
-          <a href="#downloads">Downloads</a>
-          <a href={source}>
-            GitHub <ArrowUpRight />
-          </a>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }
