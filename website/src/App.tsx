@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import chapters from "./demo.json";
+import { useState, useEffect, useRef } from "react";
 import {
   ReceiptText,
   Download,
@@ -434,12 +435,7 @@ const pages: Record<string, [string, React.ReactNode]> = {
   demo: [
     "See Billing Pro in action",
     <>
-      <video
-        controls
-        preload="metadata"
-        poster="assets/demo/billing_pos_demo.jpg"
-        src="assets/demo/billing_pos_demo.mp4"
-      />
+      <DemoPlayer />
       <a className="btn" href="#try">
         Try a sale <ArrowRight />
       </a>
@@ -576,6 +572,80 @@ export function App() {
           </a>
         </div>
       </footer>
+    </>
+  );
+}
+
+function DemoPlayer() {
+  const video = useRef<HTMLVideoElement>(null);
+
+  const [active, setActive] = useState(0);
+  function jump(time: number) {
+    const player = video.current;
+    if (!player) return;
+    player.scrollIntoView({ block: "nearest" });
+    player.currentTime = time;
+    void player.play().catch(() => player.focus());
+  }
+  function stamp(time: number) {
+    return (
+      Math.floor(time / 60) +
+      ":" +
+      String(Math.floor(time % 60)).padStart(2, "0")
+    );
+  }
+  return (
+    <>
+      <video
+        ref={video}
+        controls
+        playsInline
+        preload="metadata"
+        onTimeUpdate={(e) => {
+          const time = e.currentTarget.currentTime;
+          setActive(chapters.filter((c) => c.start <= time).length - 1);
+        }}
+        aria-label="Billing Pro POS illustrated café walkthrough"
+        poster="assets/demo/billing_pos_demo.jpg"
+        src="assets/demo/billing_pos_demo.mp4"
+      >
+        <track
+          default
+          kind="captions"
+          srcLang="en"
+          label="English"
+          src="assets/demo/billing_pos_demo.vtt"
+        />
+      </video>
+      <div className="chapters" role="group" aria-label="Jump to chapter">
+        {chapters.map(({ name, start }, i) => (
+          <button
+            key={name}
+            aria-current={active === i ? "step" : undefined}
+            onClick={() => jump(start)}
+          >
+            <small>{stamp(start)}</small>
+            {name}
+          </button>
+        ))}
+      </div>
+      <details className="transcript">
+        <summary>
+          Read the transcript <Plus />
+        </summary>
+        <p>
+          This illustrated walkthrough uses sample data and synthetic narration.
+          The app layout may vary by device.
+        </p>
+        {chapters.map(({ name, start, text }) => (
+          <div key={name}>
+            <button onClick={() => jump(start)}>
+              {stamp(start)} · {name}
+            </button>
+            <p>{text}</p>
+          </div>
+        ))}
+      </details>
     </>
   );
 }

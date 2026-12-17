@@ -1,0 +1,19 @@
+# Local speech, decoded frames, previews and render caches
+*.wav
+*.jpg
+*.png
+*.svg
+*.f32
+*.mp3
+*.mp4
+*.vtt
+gsap.min.js
+index.html
+timeline.json
+frames.txt
+frames/
+preview/
+fast.cjs
+motion.js
+node_modules/
+voice/

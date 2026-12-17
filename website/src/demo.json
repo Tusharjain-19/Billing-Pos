@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Lunch rush",
+    "start": 0,
+    "text": "It's noon. The café is packed. And the Wi-Fi just went down. With Billing Pro, you can keep taking orders."
+  },
+  {
+    "name": "Setup",
+    "start": 8.917,
+    "text": "Before you open, add your shop details, tax rates, and UPI ID. Choose your printer, then run a test print."
+  },
+  {
+    "name": "Menu",
+    "start": 17.792,
+    "text": "Group your dishes by category, set prices, and track stock. When something sells out, you'll know before you take the order."
+  },
+  {
+    "name": "Order",
+    "start": 26.5,
+    "text": "Table four wants two filter coffees and a masala dosa. Tap the items, then adjust the quantity. The bill updates as you go."
+  },
+  {
+    "name": "Kitchen",
+    "start": 37.083,
+    "text": "One coffee without sugar? Add a note for the kitchen. Send the ticket, put the bill on hold, and serve the next customer."
+  },
+  {
+    "name": "Checkout",
+    "start": 45.708,
+    "text": "When table four is ready, reopen the bill. Check the discount and tax, then choose how they'll pay."
+  },
+  {
+    "name": "Payment",
+    "start": 53.375,
+    "text": "Take cash, card, or UPI. For UPI, the QR code already includes the amount. Confirm the payment in your banking app."
+  },
+  {
+    "name": "Receipt",
+    "start": 63.833,
+    "text": "Print a receipt on a 58 or 80 millimeter roll. Need another copy? Find the invoice and print it again."
+  },
+  {
+    "name": "Reports",
+    "start": 72.25,
+    "text": "At closing time, see what sold best and when you were busiest. Export your GST report, then back up the day's records."
+  },
+  {
+    "name": "Download",
+    "start": 81.542,
+    "text": "That's a full shift with Billing Pro. Free and open source, for Windows and Android."
+  }
+]
